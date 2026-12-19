@@ -4,84 +4,111 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Guganesh K – Portfolio</title>
+<meta name="description" content="Guganesh K, B.Tech IT student who builds web pages for stories, comics and character archives.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Karla:wght@400;600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<main>
-<nav><a href="#profile">Profile</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
 
-<header class="hero">
-<div>
-<h1 id="name" aria-label="Guganesh K">Guganesh K</h1>
-<p id="type">B.Tech IT student who builds web pages for stories, comics and character archives.</p>
-<div class="links"><a href="#projects">See my projects</a><a href="https://github.com/iamguganesh">GitHub</a><a href="https://www.linkedin.com/in/guganesh-kumar">LinkedIn</a></div>
+<!-- SIDE 1: THE LAB (professional) -->
+<div class="world pro" id="pro">
+  <canvas class="gl" aria-hidden="true"></canvas>
+  <div class="bgp"><div class="veil"></div><img class="photo" src="images/photo.jpg" alt="" onerror="this.remove()"></div>
+
+  <section class="stn hero">
+    <p class="eyebrow" data-split>Hi, I’m</p>
+    <h1 data-split="chars">Guganesh K</h1>
+    <p class="sub" data-split>B.Tech IT student who builds web pages for stories, comics and character archives.</p>
+    <div class="links">
+      <a href="https://github.com/iamguganesh" data-split>GitHub</a>
+      <a href="https://www.linkedin.com/in/guganesh-kumar" data-split>LinkedIn</a>
+      <a href="mailto:guganeshkumar528@gmail.com" data-split>Email me</a>
+    </div>
+  </section>
+
+  <section class="stn"><div class="box">
+    <h2 data-split>Profile</h2>
+    <p data-split>I’m a B.Tech Information Technology student interested in software development, web technologies and AI-assisted solutions. I’ve worked on academic and personal projects involving web publishing and application development.</p>
+    <p class="edu"><b data-split>B.Tech, Information Technology</b><span data-split>Velammal Engineering College</span><span data-split>2023–2027, CGPA 7.1 / 10</span></p>
+    <p class="tip" data-split>Drag the dossier. Click it to flip it.</p>
+  </div></section>
+
+  <section class="stn"><div class="box">
+    <h2 data-split>Skills</h2>
+    <dl>
+      <dt data-split>Programming</dt><dd data-split>Java (basic), Python (basic)</dd>
+      <dt data-split>Web</dt><dd data-split>HTML, CSS</dd>
+      <dt data-split>Tools</dt><dd data-split>VS Code, GitHub, Canva</dd>
+      <dt data-split>Concepts</dt><dd data-split>AI-assisted workflows, content publishing</dd>
+    </dl>
+    <p class="tip" data-split>Grab a module and throw it. It flies back home.</p>
+  </div></section>
+
+  <section class="stn"><div class="box">
+    <h2 data-split>Certifications</h2>
+    <ul>
+      <li data-split>NPTEL, Cloud Computing</li>
+      <li data-split>MongoDB Basics</li>
+      <li data-split>Google AI Basics</li>
+      <li data-split>Anthropic, AI Fluency: Framework &amp; Foundation</li>
+    </ul>
+    <p class="tip" data-split>Hover a plate to verify it.</p>
+  </div></section>
+
+  <section class="stn"><div class="box">
+    <h2 data-split>Contact</h2>
+    <p><a class="mail" href="mailto:guganeshkumar528@gmail.com" data-split>guganeshkumar528@gmail.com</a></p>
+    <p data-split>Find me on LinkedIn and GitHub. I speak Tamil and English.</p>
+    <p class="tip" data-split>Click the portal to open a channel.</p>
+    <p class="tip" data-split>© 2026 Guganesh K</p>
+  </div></section>
+
+  <p class="hint">Scroll or use the arrow keys to fly. Touch anywhere. Drag and click the 3D objects.</p>
 </div>
-<figure class="shot"><img src="images/photo.jpg" alt="Portrait of Guganesh K" onerror="this.parentNode.style.display='none'"><figcaption>Guganesh K</figcaption></figure>
-</header>
 
-<section id="profile">
-<h2>Profile</h2>
-<p class="lead">I’m a B.Tech Information Technology student interested in software development, web technologies and AI-assisted solutions. I’ve worked on academic and personal projects involving web publishing and application development.</p>
-<br>
-<p class="edu"><b>B.Tech, Information Technology</b>Velammal Engineering College<br><span>2023–2027, CGPA 7.1 / 10</span></p>
-</section>
+<!-- SIDE 2: THE FORGE (creative) -->
+<div class="world creative" id="creative" inert aria-hidden="true">
+  <canvas class="gl" aria-hidden="true"></canvas>
+  <div class="bgp"><div class="veil"></div><img class="photo" src="images/creative.jpg" alt="" onerror="this.remove()"></div>
+  <div class="lava" aria-hidden="true"></div>
 
-<section id="projects">
-<h2>Projects</h2>
-<div class="grid">
-<article class="panel">
-<h3>Original Comic Development Project</h3>
-<p class="tag">Creative development and web technologies</p>
-<ul>
-<li>Developed an original comic concept with story structure and visual direction.</li>
-<li>Designed the digital reading flow and presentation experience.</li>
-<li>Explored interactive storytelling approaches.</li>
-<li>Used AI-assisted workflows for development support and iteration.</li>
-</ul>
-<a class="go" href="https://iamguganesh.github.io/ZENON-ARCHIVE-COMICS/" target="_blank" rel="noopener">Open the live site</a>
-</article>
-<article class="panel">
-<h3>Interactive Book &amp; Character Archive</h3>
-<p class="tag">Web publishing and GitHub</p>
-<ul>
-<li>A personal web publishing project for stories and character archives.</li>
-<li>Designed the website structure, managed content and organized visual assets.</li>
-<li>Published on GitHub and enabled Google indexing.</li>
-</ul>
-<a class="go" href="https://iamguganesh.github.io/ZENON-website/" target="_blank" rel="noopener">Open the live site</a>
-</article>
+  <section class="stn hero">
+    <p class="eyebrow" data-split>Guganesh K, after dark</p>
+    <h1 data-split="chars">Creative side</h1>
+    <p class="sub" data-split>Stories, comics and character worlds, forged as websites you can read and explore.</p>
+  </section>
+
+  <section class="stn"><div class="box">
+    <h2 data-split>Original Comic Development Project</h2>
+    <p class="tag" data-split>Creative development and web technologies</p>
+    <ul>
+      <li data-split>Developed an original comic concept with story structure and visual direction.</li>
+      <li data-split>Designed the digital reading flow and presentation experience.</li>
+      <li data-split>Explored interactive storytelling approaches.</li>
+      <li data-split>Used AI-assisted workflows for development support and iteration.</li>
+    </ul>
+    <a class="go" data-split href="https://iamguganesh.github.io/ZENON-ARCHIVE-COMICS/" target="_blank" rel="noopener">Open the live site</a>
+  </div></section>
+
+  <section class="stn"><div class="box">
+    <h2 data-split>Interactive Book &amp; Character Archive</h2>
+    <p class="tag" data-split>Web publishing and GitHub</p>
+    <ul>
+      <li data-split>A personal web publishing project for stories and character archives.</li>
+      <li data-split>Designed the website structure, managed content and organized visual assets.</li>
+      <li data-split>Published on GitHub and enabled Google indexing.</li>
+    </ul>
+    <a class="go" data-split href="https://iamguganesh.github.io/ZENON-website/" target="_blank" rel="noopener">Open the live site</a>
+  </div></section>
+
+  <p class="hint">Scroll or use the arrow keys to fly. Click anywhere for a POW. Click a monolith to open the site.</p>
 </div>
-</section>
 
-<section id="skills">
-<h2>Skills</h2>
-<dl>
-<dt>Programming</dt><dd><span>Java (basic)</span><span>Python (basic)</span></dd>
-<dt>Web</dt><dd><span>HTML</span><span>CSS</span></dd>
-<dt>Tools</dt><dd><span>VS Code</span><span>GitHub</span><span>Canva</span></dd>
-<dt>Concepts</dt><dd><span>AI-assisted workflows</span><span>Content publishing</span></dd>
-</dl>
-<br><br>
-<h2>Certifications</h2>
-<ul class="certs">
-<li>NPTEL, Cloud Computing</li>
-<li>MongoDB Basics</li>
-<li>Google AI Basics</li>
-<li>Anthropic, AI Fluency: Framework &amp; Foundation</li>
-</ul>
-</section>
-
-<section id="contact">
-<h2>Contact</h2>
-<p><a class="mail" href="mailto:guganeshkumar528@gmail.com">guganeshkumar528@gmail.com</a></p>
-<p>Find me on <a href="https://www.linkedin.com/in/guganesh-kumar">LinkedIn</a> and <a href="https://github.com/iamguganesh">GitHub</a>. I speak Tamil and English.</p>
-</section>
-
-<footer>© 2026 Guganesh K</footer>
-</main>
+<canvas id="tx" aria-hidden="true"></canvas>
+<button id="flip" type="button" aria-controls="creative pro">Flip to my creative side</button>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="js/script.js"></script>
 </body>
 </html>
