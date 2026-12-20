@@ -241,6 +241,34 @@
       it.upd=function(dt){it.ang+=(((it.h||it.lock)?PI:0)-it.ang)*.12;g.rotation.y=it.ang;g.position.z=it.hov*.35};
     });
 
+        /* 4: projects as floating windows. Click one to open the live site. */
+      /* 4: projects as floating windows. Click one to open the live site. */
+    var proj=[
+      ['ZENON FICTIONAL UNIVERSE','Web publishing  ·  GitHub Pages  ·  SEO','https://iamguganesh.github.io/ZENON-website/',0xc6a8ff],
+      ['ZENON Comic Platform','Firebase Auth  ·  Razorpay  ·  GitHub Pages','https://iamguganesh.github.io/ZENON-ARCHIVE-COMICS/',0xffc857],
+      ['Gaming Universe','Game portal  ·  2D & 3D games  ·  SEO','https://iamguganesh.github.io/gaming-portal/',0x39d0ff],
+      ['This Portfolio','Three.js  ·  WebGL  ·  JavaScript','',0x5b8cff]
+    ];
+
+    proj.forEach(function(p,i){
+      var f=label(1024,320,function(x,w,h){
+        var gd=x.createLinearGradient(0,0,w,0);gd.addColorStop(0,'#0c1c4a');gd.addColorStop(1,'#050914');x.fillStyle=gd;x.fillRect(0,0,w,h);
+        x.strokeStyle=hex(p[3]);x.lineWidth=6;x.strokeRect(6,6,w-12,h-12);
+        x.fillStyle=hex(p[3]);[0,1,2].forEach(function(d){x.beginPath();x.arc(48+d*34,48,10,0,7);x.fill()});
+        x.textBaseline='middle';x.fillStyle='#fff';fit(x,p[0],w-96,84,'400 #px Anton, Impact, sans-serif');x.fillText(p[0],48,150);
+        x.fillStyle='#8fb4ff';fit(x,p[1],w-96,38,'600 #px Karla, sans-serif');x.fillText(p[1],48,225);
+        if(p[2]){x.fillStyle=hex(p[3]);x.font='600 30px Karla, sans-serif';x.fillText('CLICK TO OPEN  ▸',48,280)}
+      });
+      var e=new THREE.MeshStandardMaterial({color:0x0a1430,metalness:.7,roughness:.4}),
+          m=new THREE.Mesh(new THREE.BoxGeometry(3.4,1.06,.06),[e,e,e,e,new THREE.MeshBasicMaterial({map:f}),e]),
+          g=new THREE.Group();
+      g.add(m,new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),new THREE.LineBasicMaterial({color:p[3]})));
+      g.position.y=1.7-i*1.2;
+      var it=S.item(4,g,[m],{cur:p[2]?'pointer':'grab'});
+      it.click=function(){if(p[2])window.open(p[2],'_blank','noopener')};
+      it.upd=function(dt,t){g.position.z=it.hov*.4;g.position.x=Math.sin(t*.8+i)*.08;g.rotation.y=Math.sin(t*.6+i)*.06};
+    });
+
     /* 4: contact envelope. Hover to open it, click to write to me. */
     var envF=label(1024,672,function(x,w,h){
       var gd=x.createLinearGradient(0,0,w,h);gd.addColorStop(0,'#0d2058');gd.addColorStop(1,'#050914');x.fillStyle=gd;x.fillRect(0,0,w,h);
@@ -268,7 +296,7 @@
     var env=new THREE.Group();
     env.add(eBack,eLet,eFront,hinge,new THREE.LineSegments(new THREE.EdgesGeometry(eFront.geometry),new THREE.LineBasicMaterial({color:0x8fd0ff})));
     var touchOnly=matchMedia('(hover: none)').matches;
-    var ie=S.item(4,env,[eFront,flap,eBack,eLet],{cur:'pointer',o:0,lock:false});
+    var ie=S.item(5,env,[eFront,flap,eBack,eLet],{cur:'pointer',o:0,lock:false});
     ie.click=function(){
       if(touchOnly&&!ie.lock){ie.lock=true;return}   /* on a phone: first tap opens, second tap writes */
       location.href='mailto:guganeshkumar528@gmail.com';
@@ -280,12 +308,12 @@
       env.position.y=-.3+Math.sin(t*1.1)*.08;
     };
     var cap=plane(4.4,.6,label(1024,140,function(x,w,h){x.textAlign='center';x.textBaseline='middle';x.fillStyle='#8fd0ff';x.font='600 44px Karla, sans-serif';x.fillText('HOVER TO OPEN  ·  CLICK TO WRITE',w/2,h/2)}));
-    cap.position.set(0,-2.3,0);S.anch[4].add(cap);
+    cap.position.set(0,-2.3,0);S.anch[5].add(cap);
     [['GitHub','https://github.com/iamguganesh',-2.3,0xffc857],['LinkedIn','https://www.linkedin.com/in/guganesh-kumar',2.3,0x39d0ff]].forEach(function(o){
       var orb=new THREE.Mesh(new THREE.IcosahedronGeometry(.42,1),new THREE.MeshBasicMaterial({color:o[3],wireframe:true})),g=new THREE.Group();
       var lb=plane(1.8,.4,label(512,112,function(x,w,h){x.textAlign='center';x.textBaseline='middle';x.fillStyle=hex(o[3]);x.font='600 56px Karla, sans-serif';x.fillText(o[0],w/2,h/2)}));
       lb.position.y=-.75;g.add(orb,lb);g.position.set(o[2],2.1,.3);
-      var it=S.item(4,g,[orb],{cur:'pointer'});
+      var it=S.item(5,g,[orb],{cur:'pointer'});
       it.click=function(){window.open(o[1],'_blank','noopener')};
       it.upd=function(dt,t){orb.rotation.y+=dt*(.6+it.hov*3);orb.rotation.x+=dt*.3;g.scale.setScalar(1+it.hov*.25);g.position.y=2.1+Math.sin(t*1.3+o[2])*.1};
     });
@@ -321,26 +349,32 @@
     dust(S,0xffc08a,300,.12);
 
     /* the two projects as cinematic posters: big, clear title, hover to open */
-    function poster(t1,t2,tag,credits,hover){
-      return label(1024,1536,function(x,w,h){
-        var g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0e4a59');g.addColorStop(.55,'#06222b');g.addColorStop(1,'#020a0e');x.fillStyle=g;x.fillRect(0,0,w,h);
-        var r=x.createRadialGradient(w/2,h*.42,20,w/2,h*.42,520);r.addColorStop(0,'rgba(255,140,50,.7)');r.addColorStop(1,'rgba(255,140,50,0)');x.fillStyle=r;x.fillRect(0,0,w,h);
-        x.strokeStyle='rgba(255,190,120,.7)';x.lineWidth=6;x.strokeRect(28,28,w-56,h-56);
-        x.textAlign='center';x.textBaseline='middle';
-        x.fillStyle='#ffcf9a';x.font='600 34px Karla, sans-serif';x.fillText('A   G U G A N E S H   K   P R O D U C T I O N',w/2,110);
-        x.shadowColor='rgba(0,0,0,.65)';x.shadowBlur=30;x.fillStyle='#fff';
-        fit(x,t1,820,300,'400 #px Anton, Impact, sans-serif');x.fillText(t1,w/2,560);
-        fit(x,t2,860,130,'400 #px Anton, Impact, sans-serif');x.fillText(t2,w/2,740);x.shadowBlur=0;
-        x.fillStyle='#ffe2c2';fit(x,tag,860,46,'italic 400 #px Karla, sans-serif');x.fillText(tag,w/2,920);
-        x.fillStyle='#8fd6e6';fit(x,credits,880,32,'600 #px Karla, sans-serif');x.fillText(credits,w/2,1290);
-        if(hover){x.fillStyle='#ff7a1a';x.fillRect(120,1370,w-240,96);x.fillStyle='#1a0a02';x.font='400 56px Anton, Impact, sans-serif';x.fillText('OPEN THE LIVE SITE  ▸',w/2,1420)}
-        else{x.fillStyle='rgba(255,190,120,.9)';x.font='600 36px Karla, sans-serif';x.fillText('N O W   S H O W I N G   ·   O N L I N E',w/2,1420)}
-      });
-    }
-    var works=[['ZENON','ARCHIVE COMICS','An original comic, made to be read on the web.','STORY STRUCTURE  ·  VISUAL DIRECTION  ·  INTERACTIVE READING','https://iamguganesh.github.io/ZENON-ARCHIVE-COMICS/'],
-               ['ZENON','CHARACTER ARCHIVE','Stories and characters, published as a living archive.','WEB PUBLISHING  ·  GITHUB  ·  GOOGLE INDEXED','https://iamguganesh.github.io/ZENON-website/']];
+    function poster(t1,t2,tag,credits,hover,acc){
+  return label(1024,1536,function(x,w,h){
+    var g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0b2b38');g.addColorStop(.55,'#06141b');g.addColorStop(1,'#020a0e');x.fillStyle=g;x.fillRect(0,0,w,h);
+    var r=x.createRadialGradient(w/2,h*.3,20,w/2,h*.3,560);r.addColorStop(0,'rgba('+acc+',.6)');r.addColorStop(1,'rgba('+acc+',0)');x.fillStyle=r;x.fillRect(0,0,w,h);
+    /* stars: same pattern every time for one project, different between projects */
+    var s=t2.length*7919+t1.length;function rnd(){s=(s*16807)%2147483647;return s/2147483647}
+    for(var i=0;i<90;i++){x.fillStyle='rgba(255,255,255,'+(.2+rnd()*.6)+')';x.fillRect(rnd()*w,rnd()*h,1+rnd()*2.5,1+rnd()*2.5)}
+    x.strokeStyle='rgba('+acc+',.8)';x.lineWidth=6;x.strokeRect(28,28,w-56,h-56);
+    x.textAlign='center';x.textBaseline='middle';
+    x.fillStyle='#ffe2c2';x.font='600 34px Karla, sans-serif';x.fillText('A   G U G A N E S H   K   P R O D U C T I O N',w/2,110);
+    if(IM.logo)x.drawImage(IM.logo,w/2-140,160,280,280);
+    x.shadowColor='rgba(0,0,0,.65)';x.shadowBlur=30;x.fillStyle='#fff';
+    fit(x,t1,820,260,'400 #px Anton, Impact, sans-serif');x.fillText(t1,w/2,590);
+    fit(x,t2,860,120,'400 #px Anton, Impact, sans-serif');x.fillText(t2,w/2,760);x.shadowBlur=0;
+    x.fillStyle='#ffe2c2';fit(x,tag,860,46,'italic 400 #px Karla, sans-serif');x.fillText(tag,w/2,930);
+    x.fillStyle='#8fd6e6';fit(x,credits,880,32,'600 #px Karla, sans-serif');x.fillText(credits,w/2,1290);
+    if(hover){x.fillStyle='rgb('+acc+')';x.fillRect(120,1370,w-240,96);x.fillStyle='#0a0a0a';x.font='400 56px Anton, Impact, sans-serif';x.fillText('OPEN THE LIVE SITE  ▸',w/2,1420)}
+    else{x.fillStyle='rgba('+acc+',.95)';x.font='600 36px Karla, sans-serif';x.fillText('N O W   S H O W I N G   ·   O N L I N E',w/2,1420)}
+  });
+}
+
+    var works=[['ZENON','FICTIONAL UNIVERSE','The primary home for my books and characters.','PUBLISHED BOOKS  ·  CHARACTERS  ·  NEW RELEASES SOON','https://iamguganesh.github.io/ZENON-website/','170,120,255'],
+              ['ZENON','ARCHIVE COMICS','Read the comic online. 4 chapters free.','COMIC VISUALS  ·  FIREBASE LOGIN  ·  RAZORPAY PAYMENTS','https://iamguganesh.github.io/ZENON-ARCHIVE-COMICS/','255,140,50'],
+              ['ZENON','GAMING UNIVERSE','Every game I make, in one place.','2D & 3D GAMES  ·  ONE PORTAL  ·  GOOGLE INDEXED','https://iamguganesh.github.io/gaming-portal/','60,220,200']];
     works.forEach(function(wk,k){
-      var tA=poster(wk[0],wk[1],wk[2],wk[3],false),tB=poster(wk[0],wk[1],wk[2],wk[3],true),
+      var tA=poster(wk[0],wk[1],wk[2],wk[3],false,wk[5]),tB=poster(wk[0],wk[1],wk[2],wk[3],true,wk[5]),
           pm=new THREE.Mesh(new THREE.PlaneGeometry(2.7,4.05),new THREE.MeshBasicMaterial({map:tA})),
           back=new THREE.Mesh(new THREE.BoxGeometry(2.85,4.2,.1),new THREE.MeshBasicMaterial({color:0x0a1a20}));
       pm.position.z=.06;
@@ -556,11 +590,11 @@
 
   var startCreative=location.hash==='#creative';
   function load(src){return new Promise(function(r){var i=new Image();i.onload=function(){r(i)};i.onerror=function(){r(null)};i.src=src})}
-  Promise.all([document.fonts?document.fonts.ready:0,load('images/photo.jpg'),load('images/creative.jpg')]).then(function(r){
-    IM.pro=r[1];IM.cr=r[2];
+  Promise.all([document.fonts?document.fonts.ready:0,load('images/photo.jpg'),load('images/creative.jpg'),load('images/logo.png')]).then(function(r){
+    IM.pro=r[1];IM.cr=r[2];IM.logo=r[3];
     var w=startCreative?cr:pro,o=startCreative?pro:cr;
     try{
-      W.pro=mk(pro,5);buildPro(W.pro);W.cr=mk(cr,3);buildCr(W.cr);
+      W.pro=mk(pro,6);buildPro(W.pro);W.cr=mk(cr,4);buildCr(W.cr);
       W.pro.fx=touchfx(pro,false);W.cr.fx=touchfx(cr,true);
       var last=performance.now();
       (function L(now){requestAnimationFrame(L);var dt=Math.min(.05,(now-last)/1000);last=now;
@@ -576,3 +610,4 @@
     TX.run(null,B,-1,3000,function(){swap(w,o);label2(startCreative)}).then(function(){busy=false});
   });
 })();
+ 
