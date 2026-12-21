@@ -8,11 +8,12 @@
      Paste each certificate's web address between the quotes.
      Leave '' empty if a certificate has no link: the plate will just flip.
      Right now they point to PDFs sitting in the same folder as index.html. */
-  var CERT_LINKS={
+    var CERT_LINKS={
     nptel:'NPTEL%20certificate.pdf',
     mongodb:'mongoDb.pdf',
     google:'googleAi.pdf',
-    anthropic:'AI_fluency.pdf'
+    anthropic:'AI_fluency.pdf',
+    internship:''   /* add later, e.g. 'internship-certificate.pdf' */
   };
 
 
@@ -220,7 +221,7 @@
     });
 
     /* 3: certification plates that flip to "verified" */
-    var cert=[['NPTEL','Cloud Computing',CERT_LINKS.nptel],['MongoDB','MongoDB Basics',CERT_LINKS.mongodb],['Google','Google AI Basics',CERT_LINKS.google],['Anthropic','AI Fluency: Framework & Foundation',CERT_LINKS.anthropic]];
+    var cert=[['NPTEL','Cloud Computing',CERT_LINKS.nptel],['MongoDB','MongoDB Basics',CERT_LINKS.mongodb],['Google','Google AI Basics',CERT_LINKS.google],['Anthropic','AI Fluency: Framework & Foundation',CERT_LINKS.anthropic],['Apollo Computer Education','Internship: Python & AI',CERT_LINKS.internship]];
     cert.forEach(function(c,i){
       var f=label(1024,256,function(x,w,h){
         var gd=x.createLinearGradient(0,0,w,0);gd.addColorStop(0,'#0c1c4a');gd.addColorStop(1,'#050914');x.fillStyle=gd;x.fillRect(0,0,w,h);
@@ -235,7 +236,7 @@
       var e=new THREE.MeshStandardMaterial({color:0x0a1430,metalness:.7,roughness:.4}),
           m=new THREE.Mesh(new THREE.BoxGeometry(3.4,.85,.06),[e,e,e,e,new THREE.MeshBasicMaterial({map:f}),new THREE.MeshBasicMaterial({map:b})]),
           g=new THREE.Group();g.add(m,new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),new THREE.LineBasicMaterial({color:0x5b8cff})));
-      g.position.y=1.5-i*1.0;
+      g.position.y=1.9-i*.95;
       var it=S.item(3,g,[m],{kind:'click',cur:'pointer',ang:0,lock:false});
       it.click=function(){if(c[2]&&(!touchOnly||it.lock)){window.open(c[2],'_blank','noopener');return}it.lock=!it.lock};
       it.upd=function(dt){it.ang+=(((it.h||it.lock)?PI:0)-it.ang)*.12;g.rotation.y=it.ang;g.position.z=it.hov*.35};
@@ -244,6 +245,7 @@
         /* 4: projects as floating windows. Click one to open the live site. */
       /* 4: projects as floating windows. Click one to open the live site. */
     var proj=[
+      ['Earth in Real Time','Internship  ·  Python  ·  Flask  ·  APIs','https://earth-in-real-time-1.onrender.com/',0x6ee7a8],
       ['ZENON FICTIONAL UNIVERSE','Web publishing  ·  GitHub Pages  ·  SEO','https://iamguganesh.github.io/ZENON-website/',0xc6a8ff],
       ['ZENON Comic Platform','Firebase Auth  ·  Razorpay  ·  GitHub Pages','https://iamguganesh.github.io/ZENON-ARCHIVE-COMICS/',0xffc857],
       ['Gaming Universe','Game portal  ·  2D & 3D games  ·  SEO','https://iamguganesh.github.io/gaming-portal/',0x39d0ff],
@@ -263,7 +265,7 @@
           m=new THREE.Mesh(new THREE.BoxGeometry(3.4,1.06,.06),[e,e,e,e,new THREE.MeshBasicMaterial({map:f}),e]),
           g=new THREE.Group();
       g.add(m,new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),new THREE.LineBasicMaterial({color:p[3]})));
-      g.position.y=1.7-i*1.2;
+      g.position.y=1.9-i*.95;g.scale.setScalar(.8);
       var it=S.item(4,g,[m],{cur:p[2]?'pointer':'grab'});
       it.click=function(){if(p[2])window.open(p[2],'_blank','noopener')};
       it.upd=function(dt,t){g.position.z=it.hov*.4;g.position.x=Math.sin(t*.8+i)*.08;g.rotation.y=Math.sin(t*.6+i)*.06};
@@ -296,7 +298,7 @@
     var env=new THREE.Group();
     env.add(eBack,eLet,eFront,hinge,new THREE.LineSegments(new THREE.EdgesGeometry(eFront.geometry),new THREE.LineBasicMaterial({color:0x8fd0ff})));
     var touchOnly=matchMedia('(hover: none)').matches;
-    var ie=S.item(5,env,[eFront,flap,eBack,eLet],{cur:'pointer',o:0,lock:false});
+    var ie=S.item(6,env,[eFront,flap,eBack,eLet],{cur:'pointer',o:0,lock:false});
     ie.click=function(){
       if(touchOnly&&!ie.lock){ie.lock=true;return}   /* on a phone: first tap opens, second tap writes */
       location.href='mailto:guganeshkumar528@gmail.com';
@@ -308,12 +310,12 @@
       env.position.y=-.3+Math.sin(t*1.1)*.08;
     };
     var cap=plane(4.4,.6,label(1024,140,function(x,w,h){x.textAlign='center';x.textBaseline='middle';x.fillStyle='#8fd0ff';x.font='600 44px Karla, sans-serif';x.fillText('HOVER TO OPEN  ·  CLICK TO WRITE',w/2,h/2)}));
-    cap.position.set(0,-2.3,0);S.anch[5].add(cap);
+    cap.position.set(0,-2.3,0);S.anch[6].add(cap);
     [['GitHub','https://github.com/iamguganesh',-2.3,0xffc857],['LinkedIn','https://www.linkedin.com/in/guganesh-kumar',2.3,0x39d0ff]].forEach(function(o){
       var orb=new THREE.Mesh(new THREE.IcosahedronGeometry(.42,1),new THREE.MeshBasicMaterial({color:o[3],wireframe:true})),g=new THREE.Group();
       var lb=plane(1.8,.4,label(512,112,function(x,w,h){x.textAlign='center';x.textBaseline='middle';x.fillStyle=hex(o[3]);x.font='600 56px Karla, sans-serif';x.fillText(o[0],w/2,h/2)}));
       lb.position.y=-.75;g.add(orb,lb);g.position.set(o[2],2.1,.3);
-      var it=S.item(5,g,[orb],{cur:'pointer'});
+      var it=S.item(6,g,[orb],{cur:'pointer'});
       it.click=function(){window.open(o[1],'_blank','noopener')};
       it.upd=function(dt,t){orb.rotation.y+=dt*(.6+it.hov*3);orb.rotation.x+=dt*.3;g.scale.setScalar(1+it.hov*.25);g.position.y=2.1+Math.sin(t*1.3+o[2])*.1};
     });
@@ -594,7 +596,7 @@
     IM.pro=r[1];IM.cr=r[2];IM.logo=r[3];
     var w=startCreative?cr:pro,o=startCreative?pro:cr;
     try{
-      W.pro=mk(pro,6);buildPro(W.pro);W.cr=mk(cr,4);buildCr(W.cr);
+      W.pro=mk(pro,7);buildPro(W.pro);W.cr=mk(cr,4);buildCr(W.cr);
       W.pro.fx=touchfx(pro,false);W.cr.fx=touchfx(cr,true);
       var last=performance.now();
       (function L(now){requestAnimationFrame(L);var dt=Math.min(.05,(now-last)/1000);last=now;
