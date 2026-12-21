@@ -221,7 +221,7 @@
     });
 
     /* 3: certification plates that flip to "verified" */
-    var cert=[['NPTEL','Cloud Computing',CERT_LINKS.nptel],['MongoDB','MongoDB Basics',CERT_LINKS.mongodb],['Google','Google AI Essentials',CERT_LINKS.google],['Anthropic','AI Fluency: Framework & Foundation',CERT_LINKS.anthropic],['Apollo Computer Education','Internship: Python & AI',CERT_LINKS.internship]];
+    var cert=[['NPTEL','Cloud Computing',CERT_LINKS.nptel],['MongoDB','MongoDB Basics for students',CERT_LINKS.mongodb],['Google','Google AI Essentials',CERT_LINKS.google],['Anthropic','AI Fluency: Framework & Foundation',CERT_LINKS.anthropic],['Apollo Computer Education','Internship: Python & AI',CERT_LINKS.internship]];
     cert.forEach(function(c,i){
       var f=label(1024,256,function(x,w,h){
         var gd=x.createLinearGradient(0,0,w,0);gd.addColorStop(0,'#0c1c4a');gd.addColorStop(1,'#050914');x.fillStyle=gd;x.fillRect(0,0,w,h);
@@ -230,7 +230,7 @@
         x.fillStyle='#fff';fit(x,c[1],w-96,70,'400 #px Anton, Impact, sans-serif');x.fillText(c[1],48,160);
       }),b=label(1024,256,function(x,w,h){
         x.fillStyle='#1b1203';x.fillRect(0,0,w,h);x.strokeStyle='#ffc857';x.lineWidth=6;x.strokeRect(6,6,w-12,h-12);
-        x.textAlign='center';x.textBaseline='middle';x.fillStyle='#ffc857';x.font='400 90px Anton, Impact, sans-serif';x.fillText('✓ VERIFIED',w/2,c[2]?96:h/2);
+        x.textAlign='center';x.textBaseline='middle';x.fillStyle='#ffc857';x.font='400 90px Anton, Impact, sans-serif';x.fillText(c[2]?'✓ VERIFIED':'COMING SOON',w/2,c[2]?96:h/2);
         if(c[2]){x.fillStyle='#fff';x.font='600 40px Karla, sans-serif';x.fillText('CLICK TO VIEW CERTIFICATE  ▸',w/2,190)}
       });
       var e=new THREE.MeshStandardMaterial({color:0x0a1430,metalness:.7,roughness:.4}),
