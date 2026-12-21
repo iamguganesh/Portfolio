@@ -221,7 +221,7 @@
     });
 
     /* 3: certification plates that flip to "verified" */
-    var cert=[['NPTEL','Cloud Computing',CERT_LINKS.nptel],['MongoDB','MongoDB Basics',CERT_LINKS.mongodb],['Google','Google AI Basics',CERT_LINKS.google],['Anthropic','AI Fluency: Framework & Foundation',CERT_LINKS.anthropic],['Apollo Computer Education','Internship: Python & AI',CERT_LINKS.internship]];
+    var cert=[['NPTEL','Cloud Computing',CERT_LINKS.nptel],['MongoDB','MongoDB Basics',CERT_LINKS.mongodb],['Google','Google AI Essentials',CERT_LINKS.google],['Anthropic','AI Fluency: Framework & Foundation',CERT_LINKS.anthropic],['Apollo Computer Education','Internship: Python & AI',CERT_LINKS.internship]];
     cert.forEach(function(c,i){
       var f=label(1024,256,function(x,w,h){
         var gd=x.createLinearGradient(0,0,w,0);gd.addColorStop(0,'#0c1c4a');gd.addColorStop(1,'#050914');x.fillStyle=gd;x.fillRect(0,0,w,h);
