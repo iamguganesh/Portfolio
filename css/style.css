@@ -186,3 +186,15 @@ article:hover .cover .clocks{transform:none}
  .screen span{padding:6px;margin-right:4px}
 }
 #manual-copy{flex-basis:100%;max-width:340px;min-width:0;border:1px solid var(--accent);border-radius:8px;padding:12px;background:#091421;color:white;font-size:16px;user-select:text;-webkit-user-select:text}
+
+/* Escape from Darkness: atmospheric cover, drawn in CSS to avoid extra downloads. */
+.darkness-preview{background:radial-gradient(ellipse at 50% 58%,#431a22 0%,#1b0d16 37%,#05050a 78%);isolation:isolate;display:flex;align-items:flex-end;justify-content:center;flex-direction:column;padding:clamp(12px,3vw,36px);color:#fff;text-align:right}
+.darkness-tunnel{position:absolute;inset:0;overflow:hidden;background:repeating-linear-gradient(90deg,transparent 0 15%,#ffffff06 15.2% 15.6%,transparent 15.8% 30%);clip-path:polygon(10% 0,90% 0,70% 100%,30% 100%)}
+.darkness-tunnel:before{content:"";position:absolute;inset:12% 34% 0;border:2px solid #b8848450;background:linear-gradient(180deg,#080a11,#160b13 56%,#07070b);box-shadow:0 0 55px #f3323240}
+.darkness-lamp{position:absolute;top:8%;left:50%;width:23%;height:8px;transform:translateX(-50%);background:#ff4b5e;box-shadow:0 0 22px 8px #ff254e99}
+.darkness-door{position:absolute;bottom:-12%;left:44%;width:12%;height:68%;background:linear-gradient(90deg,#050509,#150a10,#050509);border:1px solid #a539415c;border-bottom:0;box-shadow:0 0 30px #ff123527}
+.darkness-eyes{position:absolute;top:48%;left:49%;width:2px;height:2px;background:#ff2c51;box-shadow:7px 0 #ff2c51,0 0 9px 4px #f12c4f77}
+.darkness-preview-label{position:relative;z-index:1;font:700 clamp(1.15rem,2.65vw,2.75rem)/1.1 Space,sans-serif;letter-spacing:.08em;text-shadow:0 3px 18px #000}
+.darkness-preview-label b{color:#ff536a;font-weight:700;font-size:1.25em;letter-spacing:.03em}
+.darkness-preview-meta{position:relative;z-index:1;margin-top:12px;font:700 clamp(.55rem,1vw,.78rem) Space,sans-serif;letter-spacing:.18em;color:#f7c9d0}
+@media(max-width:700px){.darkness-preview-label{font-size:clamp(1.6rem,7vw,2.4rem)}.darkness-preview-meta{font-size:.7rem}}
