@@ -2,12 +2,51 @@
 const $=s=>document.querySelector(s),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let GW,GH,TX,busy=false;
 document.querySelectorAll('a[href^="https"],details a').forEach(a=>{a.target='_blank';a.rel='noopener'});
-document.querySelector('#copy').onclick=async()=>{
- const link=document.querySelector('.email a'),o=document.querySelector('output');
- try{await navigator.clipboard.writeText(link.textContent);o.textContent='Copied'}
- catch{getSelection().selectAllChildren(link);o.textContent='Email selected'}
- setTimeout(()=>o.textContent='',2500)
+let copyTimer;
+$('#copy').onclick=async()=>{
+ const link=$('.email a'), address=link.textContent.trim(), status=$('.email output');
+ clearTimeout(copyTimer);
+ let copied=false;
+ try{
+  await navigator.clipboard.writeText(address);
+  copied=true;
+ }catch{
+  // Older mobile browsers and embedded previews may lack clipboard access.
+  const field=document.createElement('textarea');
+  field.readOnly=true;
+  field.value=address;
+  field.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';
+  document.body.append(field);
+  try{
+   field.focus({preventScroll:true});
+   field.select();
+   field.setSelectionRange(0,address.length);
+   copied=document.execCommand('copy');
+  }catch{}finally{field.remove();$('#copy').focus({preventScroll:true})}
+ }
+ if(!copied)window.getSelection()?.selectAllChildren(link);
+ status.textContent=copied?'Email copied':'Email selected. Choose Copy to save it.';
+ copyTimer=setTimeout(()=>status.textContent='',copied?2700:7000);
 };
+const clocks=[...document.querySelectorAll('time[data-zone]')].map(el=>[el,new Intl.DateTimeFormat('en-GB',{timeZone:el.dataset.zone,hour:'2-digit',minute:'2-digit',second:'2-digit'})]);
+function showTime(){
+ const now=new Date();
+ for(const [el,format] of clocks)el.textContent=format.format(now);
+}
+showTime();
+setInterval(()=>{if(!document.hidden)showTime()},1000);
+// Start the public dashboard once, only when the visitor reaches its card.
+const dashboard=$('.earth').closest('article').querySelector('.links a');
+const notice=$('.startup');
+const observer=new IntersectionObserver(entries=>{
+ if(!entries.some(e=>e.isIntersecting))return;
+ observer.disconnect();
+ if(navigator.connection?.saveData)return;
+ const timer=setTimeout(()=>notice.hidden=false,1200);
+ fetch(dashboard.href,{mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer'})
+ .catch(()=>{}).finally(()=>{clearTimeout(timer);notice.hidden=true});
+});
+observer.observe($('.earth'));
 const canvas=document.querySelector('.earth canvas'),ctx=canvas.getContext('2d'),rad=Math.PI/180;
 const points=land.map(([x,y])=>[x*rad,Math.cos(y*rad),Math.sin(y*rad)]);
 let longitude=-1.2,visible=false;
