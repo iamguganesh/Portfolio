@@ -198,3 +198,5 @@ article:hover .cover .clocks{transform:none}
 .darkness-preview-label b{color:#ff536a;font-weight:700;font-size:1.25em;letter-spacing:.03em}
 .darkness-preview-meta{position:relative;z-index:1;margin-top:12px;font:700 clamp(.55rem,1vw,.78rem) Space,sans-serif;letter-spacing:.18em;color:#f7c9d0}
 @media(max-width:700px){.darkness-preview-label{font-size:clamp(1.6rem,7vw,2.4rem)}.darkness-preview-meta{font-size:.7rem}}
+
+.darkness-icon-cover{padding:0;background:#08070b;display:grid;place-items:center}.darkness-icon-cover img{position:relative;width:100%;height:100%;object-fit:contain;min-height:0;max-height:100%}
