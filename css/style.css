@@ -185,3 +185,4 @@ article:hover .cover .clocks{transform:none}
  .screen{padding:4%}
  .screen span{padding:6px;margin-right:4px}
 }
+#manual-copy{flex-basis:100%;max-width:340px;min-width:0;border:1px solid var(--accent);border-radius:8px;padding:12px;background:#091421;color:white;font-size:16px;user-select:text;-webkit-user-select:text}

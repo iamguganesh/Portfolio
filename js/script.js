@@ -24,9 +24,20 @@ $('#copy').onclick=async()=>{
    copied=document.execCommand('copy');
   }catch{}finally{field.remove();$('#copy').focus({preventScroll:true})}
  }
- if(!copied)window.getSelection()?.selectAllChildren(link);
- status.textContent=copied?'Email copied':'Email selected. Choose Copy to save it.';
- copyTimer=setTimeout(()=>status.textContent='',copied?2700:7000);
+ // Embedded browsers can report success even when the host clipboard is unchanged.
+ const manual=$('#manual-copy');
+ manual.hidden=copied && window.self===window.top;
+ if(!manual.hidden){
+  manual.value=address;
+  manual.focus({preventScroll:true});
+  manual.select();
+  manual.setSelectionRange(0,address.length);
+  manual.onclick=()=>manual.select();
+  status.textContent='Email selected. Use Copy if needed.';
+ }else{
+  status.textContent='Email copied';
+  copyTimer=setTimeout(()=>status.textContent='',2700);
+ }
 };
 const clocks=[...document.querySelectorAll('time[data-zone]')].map(el=>[el,new Intl.DateTimeFormat('en-GB',{timeZone:el.dataset.zone,hour:'2-digit',minute:'2-digit',second:'2-digit'})]);
 function showTime(){
